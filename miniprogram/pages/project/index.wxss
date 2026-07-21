@@ -1,0 +1,141 @@
+.container {
+    padding: 20rpx;
+}
+
+.preview {
+    background: #000;
+    border-radius: 12rpx;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400rpx;
+}
+
+.preview-image {
+    width: 100%;
+}
+
+.preview-placeholder {
+    color: #666;
+    padding: 100rpx;
+}
+
+.info-card,
+.action-card {
+    background: #fff;
+    border-radius: 12rpx;
+    padding: 30rpx;
+    margin-top: 30rpx;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24rpx;
+    padding: 12rpx 0;
+    border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-label {
+    color: #999;
+    font-size: 26rpx;
+}
+
+.info-value {
+    font-size: 26rpx;
+    font-weight: 500;
+    max-width: 420rpx;
+    text-align: right;
+}
+
+.sha-row {
+    cursor: pointer;
+}
+
+.mono-value,
+.sha-value {
+    font-family: monospace;
+    color: #07c160;
+    font-size: 22rpx;
+    word-break: break-all;
+}
+
+.section-title {
+    font-size: 30rpx;
+    font-weight: 500;
+}
+
+.action-hint {
+    display: block;
+    margin-top: 12rpx;
+    color: #777;
+    font-size: 24rpx;
+    line-height: 1.6;
+}
+
+.primary-action {
+    margin-top: 24rpx;
+    background: #07c160;
+    color: #fff;
+}
+
+.export-actions {
+    display: flex;
+    gap: 12rpx;
+    margin-top: 16rpx;
+}
+
+.secondary-action {
+    flex: 1;
+    background: #f3f7f3;
+    color: #215f3c;
+    font-size: 24rpx;
+}
+
+.versions {
+    margin-top: 30rpx;
+}
+
+.empty-versions {
+    text-align: center;
+    color: #999;
+    padding: 60rpx;
+}
+
+.version-item {
+    background: #fff;
+    border-radius: 12rpx;
+    padding: 24rpx;
+    margin-bottom: 12rpx;
+    display: flex;
+    justify-content: space-between;
+    gap: 24rpx;
+}
+
+.version-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+}
+
+.version-seq {
+    font-weight: 500;
+}
+
+.version-note {
+    font-size: 24rpx;
+    color: #666;
+}
+
+.version-status {
+    color: #999;
+    font-size: 24rpx;
+}
+
+.loading,
+.error {
+    text-align: center;
+    padding-top: 200rpx;
+    color: #999;
+}

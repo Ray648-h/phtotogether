@@ -1,0 +1,103 @@
+.container {
+    padding: 20rpx;
+    padding-bottom: 120rpx;
+}
+
+.header {
+    padding: 40rpx 20rpx 30rpx;
+}
+
+.title {
+    font-size: 48rpx;
+    font-weight: bold;
+    display: block;
+}
+
+.subtitle {
+    font-size: 28rpx;
+    color: #999;
+    margin-top: 8rpx;
+    display: block;
+}
+
+.project-card {
+    background: #fff;
+    border-radius: 16rpx;
+    margin-bottom: 20rpx;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.card-thumb {
+    width: 180rpx;
+    height: 180rpx;
+    background: #eee;
+    flex-shrink: 0;
+}
+
+.card-info {
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-title {
+    font-size: 30rpx;
+    font-weight: 500;
+}
+
+.card-meta {
+    font-size: 24rpx;
+    color: #999;
+    margin-top: 8rpx;
+}
+
+.empty {
+    text-align: center;
+    padding-top: 200rpx;
+}
+
+.empty-icon {
+    font-size: 80rpx;
+    display: block;
+}
+
+.empty-text {
+    color: #999;
+    margin-top: 20rpx;
+    display: block;
+}
+
+.empty-btn {
+    margin-top: 40rpx;
+    background: #07c160;
+    color: #fff;
+    border-radius: 8rpx;
+    padding: 16rpx 48rpx;
+    font-size: 28rpx;
+    display: inline-block;
+}
+
+.fab {
+    position: fixed;
+    bottom: 60rpx;
+    right: 40rpx;
+    width: 100rpx;
+    height: 100rpx;
+    background: #07c160;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 48rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4rpx 20rpx rgba(7, 193, 96, 0.4);
+}
+
+.loading, .error {
+    text-align: center;
+    padding-top: 100rpx;
+    color: #999;
+}

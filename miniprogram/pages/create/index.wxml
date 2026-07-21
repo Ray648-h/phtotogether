@@ -1,0 +1,52 @@
+<view class="container">
+    <view class="select-step" wx:if="{{step === 'select'}}">
+        <view class="picker-card" bindtap="onChooseImage">
+            <text class="picker-icon">+</text>
+            <text class="picker-label">Choose original image</text>
+            <text class="picker-hint">JPG / PNG / WebP. Keep the original file untouched.</text>
+        </view>
+    </view>
+
+    <view class="preview-step" wx:if="{{step === 'preview' || step === 'uploading' || step === 'error'}}">
+        <image class="preview-image" src="{{imagePath}}" mode="widthFix" />
+        <view class="image-info">
+            <text>{{fileName}}</text>
+            <text>{{imageWidth}} x {{imageHeight}}</text>
+        </view>
+        <view class="image-meta">
+            <text>{{imageSizeLabel}}</text>
+            <text>{{mimeType}}</text>
+        </view>
+
+        <view class="title-input">
+            <input
+                placeholder="Project title"
+                value="{{title}}"
+                bindinput="onTitleInput"
+                maxlength="200"
+            />
+        </view>
+
+        <button
+            class="upload-btn"
+            bindtap="onStartUpload"
+            disabled="{{!title}}"
+            wx:if="{{step !== 'uploading'}}"
+        >
+            Upload original
+        </button>
+    </view>
+
+    <view class="uploading" wx:if="{{step === 'uploading'}}">
+        <text class="uploading-text">{{uploadProgress}}</text>
+        <view class="progress-bar">
+            <view class="progress-inner"></view>
+        </view>
+    </view>
+
+    <view class="error-step" wx:if="{{step === 'error'}}">
+        <text class="error-text">{{error}}</text>
+        <button class="retry-btn" bindtap="onRetry">Retry</button>
+        <button class="back-btn" bindtap="onBackToSelect">Choose again</button>
+    </view>
+</view>

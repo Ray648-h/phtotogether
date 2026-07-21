@@ -1,0 +1,15 @@
+{
+    "miniprogramRoot": "./",
+    "setting": {
+        "es6": true,
+        "enhance": true,
+        "urlCheck": false,
+        "postcss": true,
+        "minified": false
+    },
+    "appid": "wx_your_appid_here",
+    "projectname": "phototogether",
+    "compileType": "miniprogram",
+    "libVersion": "3.3.0",
+    "condition": {}
+}

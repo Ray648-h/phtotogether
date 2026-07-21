@@ -1,0 +1,105 @@
+<view class="container">
+    <view class="loading" wx:if="{{loading}}">Loading...</view>
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+
+    <block wx:if="{{project}}">
+        <view class="preview">
+            <image
+                src="{{previewSrc}}"
+                mode="aspectFit"
+                class="preview-image"
+                wx:if="{{previewSrc}}"
+            />
+            <view class="preview-placeholder" wx:else>
+                <text>No preview</text>
+            </view>
+        </view>
+
+        <view class="info-card">
+            <view class="info-row">
+                <text class="info-label">Project</text>
+                <text class="info-value">{{project.title}}</text>
+            </view>
+            <view class="info-row" wx:if="{{asset}}">
+                <text class="info-label">Original size</text>
+                <text class="info-value">{{asset.width}} x {{asset.height}}</text>
+            </view>
+            <view class="info-row" wx:if="{{asset}}">
+                <text class="info-label">Format</text>
+                <text class="info-value">{{asset.mime}} / {{asset.format}}</text>
+            </view>
+            <view class="info-row" wx:if="{{sizeFormatted}}">
+                <text class="info-label">File size</text>
+                <text class="info-value">{{sizeFormatted}}</text>
+            </view>
+            <view class="info-row" wx:if="{{asset}}">
+                <text class="info-label">Object key</text>
+                <text class="info-value mono-value">{{asset.object_key}}</text>
+            </view>
+            <view class="info-row sha-row" wx:if="{{sha256Short}}" bindtap="onCopySha256">
+                <text class="info-label">SHA256</text>
+                <text class="info-value sha-value">{{sha256Short}}</text>
+            </view>
+        </view>
+
+        <view class="action-card">
+            <text class="section-title">Sprint 0 flow</text>
+            <text class="action-hint">Create one parameter-only version, then export from the server-side replay chain.</text>
+            <button class="primary-action" bindtap="onCreateDemoVersion" loading="{{versionSubmitting}}">
+                Create demo version
+            </button>
+            <view class="export-actions">
+                <button class="secondary-action" data-format="PNG" bindtap="onExportTap" loading="{{exportLoading}}">
+                    Export PNG
+                </button>
+                <button class="secondary-action" data-format="WEBP" bindtap="onExportTap" loading="{{exportLoading}}">
+                    Export WebP
+                </button>
+                <button class="secondary-action" data-format="JPEG" bindtap="onExportTap" loading="{{exportLoading}}">
+                    Export JPEG
+                </button>
+            </view>
+        </view>
+
+        <view class="info-card" wx:if="{{exportInfo}}">
+            <view class="info-row">
+                <text class="info-label">Export format</text>
+                <text class="info-value">{{exportInfo.format}}</text>
+            </view>
+            <view class="info-row">
+                <text class="info-label">Export size</text>
+                <text class="info-value">{{exportInfo.width}} x {{exportInfo.height}}</text>
+            </view>
+            <view class="info-row">
+                <text class="info-label">Operation count</text>
+                <text class="info-value">{{exportInfo.operation_count}}</text>
+            </view>
+            <view class="info-row">
+                <text class="info-label">Encoding count</text>
+                <text class="info-value">{{exportInfo.encoding_count}}</text>
+            </view>
+            <view class="info-row">
+                <text class="info-label">Original MIME</text>
+                <text class="info-value">{{exportInfo.original_mime}}</text>
+            </view>
+        </view>
+
+        <view class="versions">
+            <text class="section-title">Versions - {{project.version_count}}</text>
+            <view wx:if="{{project.versions.length === 0}}" class="empty-versions">
+                <text>No versions yet. Create one demo version first.</text>
+            </view>
+            <view
+                class="version-item"
+                wx:for="{{project.versions}}"
+                wx:key="id"
+            >
+                <view class="version-main">
+                    <text class="version-seq">Version {{item.seq}}</text>
+                    <text class="version-note">{{item.note || "No note"}}</text>
+                </view>
+                <text class="version-status">{{item.status}}</text>
+            </view>
+        </view>
+    </block>
+</view>

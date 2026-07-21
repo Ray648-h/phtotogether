@@ -1,0 +1,14 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/create/index",
+        "pages/project/index"
+    ],
+    "window": {
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTitleText": "接图",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f5f5f5"
+    },
+    "sitemapLocation": "sitemap.json"
+}

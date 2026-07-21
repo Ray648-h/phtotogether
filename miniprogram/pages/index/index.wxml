@@ -1,0 +1,42 @@
+<view class="container">
+    <view class="header">
+        <text class="title">接图</text>
+        <text class="subtitle">多人接力 P 图，不损失画质</text>
+    </view>
+
+    <view class="list" wx:if="{{!loading && !empty}}">
+        <view
+            class="project-card"
+            wx:for="{{projects}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="goToProject"
+        >
+            <image
+                class="card-thumb"
+                src="{{item.preview_url || '/assets/placeholder.png'}}"
+                mode="aspectFill"
+            />
+            <view class="card-info">
+                <text class="card-title">{{item.title}}</text>
+                <text class="card-meta">{{item.version_count}} 棒 · {{item.status}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="empty" wx:if="{{empty}}">
+        <text class="empty-icon">📷</text>
+        <text class="empty-text">还没有接力项目</text>
+        <button class="empty-btn" bindtap="goToCreate">创建第一个接力</button>
+    </view>
+
+    <view class="error" wx:if="{{error}}">
+        <text>{{error}}</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+        <text>加载中...</text>
+    </view>
+
+    <button class="fab" bindtap="goToCreate">+</button>
+</view>
